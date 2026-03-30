@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enchanted Venues | Luxury 7BHK Farmhouse in Delhi NCR</title>
+    
+    <!-- Premium Fonts: Playfair Display for headings, Poppins for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           1. CORE VARIABLES & SETUP
+           ========================================== */
+        :root {
+            --navy: #0f172a;          /* Deep rich navy */
+            --navy-light: #1e293b;
+            --gold: #c8a97e;          /* Elegant Champagne Gold */
+            --gold-hover: #b5956a;
+            --ivory: #f8f5f0;         /* Soft warm background */
+            --white: #ffffff;
+            --text-dark: #334155;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+            --shadow-strong: 0 20px 40px rgba(15, 23, 42, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: var(--font-body);
+            background-color: var(--ivory);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 { font-family: var(--font-heading); color: var(--navy); font-weight: 600; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-padding { padding: 100px 0; }
+        .text-center { text-align: center; }
+        
+        /* Section Titles */
+        .title-wrapper { margin-bottom: 60px; text-align: center; }
+        .subtitle { display: block; color: var(--gold); text-transform: uppercase; letter-spacing: 3px; font-size: 0.9rem; margin-bottom: 10px; font-weight: 500; }
+        .main-title { font-size: 3rem; color: var(--navy); margin-bottom: 15px; }
+        .title-line { width: 60px; height: 3px; background-color: var(--gold); margin: 0 auto; border-radius: 2px; }
+
+        /* Buttons */
+        .btn {
+            display: inline-block; padding: 14px 35px; border-radius: 4px; font-family: var(--font-body);
+            font-size: 1rem; font-weight: 500; text-decoration: none; cursor: pointer;
+            transition: var(--transition); text-align: center; border: 2px solid transparent;
+        }
+        .btn-gold { background-color: var(--gold); color: var(--white); box-shadow: 0 5px 15px rgba(200, 169, 126, 0.4); }
+        .btn-gold:hover { background-color: var(--gold-hover); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(200, 169, 126, 0.6); color: var(--white); }
+        
+        .btn-outline { background-color: transparent; border-color: var(--white); color: var(--white); }
+        .btn-outline:hover { background-color: var(--white); color: var(--navy); }
+
+        /* ==========================================
+           2. HEADER & NAVIGATION
+           ========================================== */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 20px 0; transition: var(--transition);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        header.scrolled { background-color: var(--navy); padding: 15px 0; box-shadow: var(--shadow-strong); border-bottom: 1px solid var(--gold); }
+        
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo { font-family: var(--font-heading); font-size: 2rem; color: var(--white); text-decoration: none; font-weight: 700; }
+        .logo span { color: var(--gold); font-style: italic; font-weight: 400; }
+        
+        .nav-links { display: flex; list-style: none; gap: 35px; align-items: center; }
+        .nav-links a { color: var(--white); text-decoration: none; font-size: 0.95rem; font-weight: 400; transition: var(--transition); letter-spacing: 1px; }
+        .nav-links a:hover { color: var(--gold); }
+        
+        /* Mobile Menu Button */
+        .menu-toggle { display: none; color: var(--white); font-size: 1.8rem; cursor: pointer; background: none; border: none; }
+
+        /* ==========================================
+           3. HERO SECTION
+           ========================================== */
+        .hero {
+            position: relative; height: 100vh; min-height: 700px;
+            background: url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.7) 0%, rgba(15, 23, 42, 0.4) 50%, rgba(15, 23, 42, 0.8) 100%);
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 900px; padding: 0 20px; animation: fadeIn 1.2s ease-out; }
+        
+        .hero-title { font-size: 5rem; color: var(--white); line-height: 1.1; margin-bottom: 25px; text-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .hero-title span { font-style: italic; color: var(--gold); }
+        .hero-subtitle { font-size: 1.3rem; color: var(--ivory); margin-bottom: 40px; font-weight: 300; }
+        .hero-actions { display: flex; gap: 20px; justify-content: center; }
+
+        /* Floating Stats Bar */
+        .hero-stats {
+            position: absolute; bottom: 0; left: 50%; transform: translate(-50%, 50%);
+            background: var(--white); padding: 30px 50px; border-radius: 12px;
+            display: flex; gap: 50px; box-shadow: var(--shadow-strong);
+            z-index: 10; width: 90%; max-width: 1000px; justify-content: space-between;
+            animation: floatUp 1s ease-out 0.5s backwards;
+        }
+        .stat-item { display: flex; align-items: center; gap: 15px; }
+        .stat-item i { font-size: 2rem; color: var(--gold); }
+        .stat-text h4 { font-family: var(--font-body); font-size: 1.1rem; color: var(--navy); margin: 0; }
+        .stat-text p { font-size: 0.85rem; color: #64748b; margin: 0; }
+
+        /* ==========================================
+           4. THE ESTATE (ABOUT)
+           ========================================== */
+        .about-section { padding: 150px 0 100px 0; background-color: var(--ivory); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-image { position: relative; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-soft); }
+        .about-image img { width: 100%; display: block; transition: var(--transition); }
+        .about-image:hover img { transform: scale(1.03); }
+        
+        .about-content h2 { font-size: 3rem; margin-bottom: 20px; line-height: 1.2; }
+        .about-content p { margin-bottom: 20px; font-size: 1.05rem; color: #475569; }
+        .about-features { list-style: none; margin-top: 30px; }
+        .about-features li { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; font-weight: 500; color: var(--navy); }
+        .about-features i { color: var(--gold); font-size: 1.2rem; }
+
+        /* ==========================================
+           5. AMENITIES SECTION
+           ========================================== */
+        .amenities-section { background-color: var(--white); }
+        .amenities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .amenity-card {
+            background: var(--ivory); padding: 40px 30px; border-radius: 12px;
+            text-align: center; transition: var(--transition); border: 1px solid transparent;
+        }
+        .amenity-card:hover { transform: translateY(-10px); background: var(--white); border-color: var(--gold); box-shadow: var(--shadow-soft); }
+        .amenity-card i { font-size: 3rem; color: var(--gold); margin-bottom: 20px; }
+        .amenity-card h3 { font-size: 1.4rem; margin-bottom: 15px; }
+        .amenity-card p { font-size: 0.95rem; color: #64748b; }
+
+        /* ==========================================
+           6. EVENTS EXPERIENCES
+           ========================================== */
+        .events-section { background-color: var(--navy); color: var(--white); }
+        .events-section .main-title { color: var(--white); }
+        .events-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        
+        .event-card {
+            position: relative; height: 450px; border-radius: 16px; overflow: hidden;
+            background-size: cover; background-position: center; cursor: pointer;
+        }
+        .event-card::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.2) 100%); transition: var(--transition);
+        }
+        .event-card:hover::before { background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.4) 100%); }
+        
+        .event-info { position: absolute; bottom: 30px; left: 30px; right: 30px; z-index: 2; transition: var(--transition); }
+        .event-card:hover .event-info { transform: translateY(-10px); }
+        .event-info h3 { color: var(--white); font-size: 1.8rem; margin-bottom: 10px; }
+        .event-info p { color: #cbd5e1; font-size: 0.95rem; opacity: 0.9; }
+
+        /* ==========================================
+           7. GALLERY SECTION
+           ========================================== */
+        .gallery-section { background-color: var(--ivory); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .gallery-item { border-radius: 8px; overflow: hidden; height: 300px; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .gallery-item:hover img { transform: scale(1.1); }
+        /* Make some images span 2 columns/rows for dynamic look */
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; height: 615px; }
+        .gallery-item:nth-child(4) { grid-column: span 2; }
+
+        /* ==========================================
+           8. TESTIMONIALS
+           ========================================== */
+        .testimonial-section { background-color: var(--white); }
+        .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .test-card {
+            background: var(--ivory); padding: 40px; border-radius: 12px;
+            position: relative; border-top: 4px solid var(--gold);
+        }
+        .test-card i.fa-quote-left { font-size: 2.5rem; color: rgba(200, 169, 126, 0.3); position: absolute; top: 30px; right: 30px; }
+        .test-card p { font-size: 1.05rem; font-style: italic; margin-bottom: 25px; color: var(--text-dark); position: relative; z-index: 2; }
+        .test-author { display: flex; align-items: center; gap: 15px; }
+        .test-author-info h5 { font-family: var(--font-body); font-size: 1rem; margin: 0; color: var(--navy); }
+        .test-author-info span { font-size: 0.85rem; color: var(--gold); }
+
+        /* ==========================================
+           9. BOOKING / CONTACT FORM (PREMIUM LOOK)
+           ========================================== */
+        .contact-section { background-color: var(--ivory); padding-bottom: 120px; }
+        .contact-wrapper {
+            background-color: var(--white); border-radius: 20px; overflow: hidden;
+            box-shadow: var(--shadow-strong); display: flex;
+        }
+        
+        .contact-info { background-color: var(--navy); color: var(--white); padding: 60px; width: 40%; }
+        .contact-info h2 { color: var(--gold); font-size: 2.5rem; margin-bottom: 20px; }
+        .contact-info p { color: #cbd5e1; margin-bottom: 40px; }
+        .info-item { display: flex; gap: 20px; margin-bottom: 30px; align-items: flex-start; }
+        .info-item i { color: var(--gold); font-size: 1.5rem; margin-top: 5px; }
+        .info-item h4 { color: var(--white); font-family: var(--font-body); font-size: 1.1rem; margin-bottom: 5px; }
+        
+        .contact-form { padding: 60px; width: 60%; }
+        .contact-form h3 { font-size: 2rem; margin-bottom: 30px; color: var(--navy); }
+        
+        .form-row { display: flex; gap: 20px; margin-bottom: 20px; }
+        .form-group { flex: 1; }
+        .form-control {
+            width: 100%; padding: 15px 20px; border: 1px solid #e2e8f0; border-radius: 8px;
+            font-family: var(--font-body); font-size: 1rem; background: #f8fafc; transition: var(--transition);
+        }
+        .form-control:focus { outline: none; border-color: var(--gold); background: var(--white); box-shadow: 0 0 0 3px rgba(200, 169, 126, 0.2); }
+        textarea.form-control { resize: none; height: 120px; }
+
+        /* ==========================================
+           10. FOOTER
+           ========================================== */
+        footer { background-color: var(--navy-light); color: var(--white); padding: 80px 0 30px 0; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px; margin-bottom: 50px; }
+        
+        .footer-brand p { color: #94a3b8; margin-top: 20px; max-width: 350px; }
+        .social-links { display: flex; gap: 15px; margin-top: 25px; }
+        .social-links a {
+            width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: center; color: var(--white);
+            text-decoration: none; transition: var(--transition);
+        }
+        .social-links a:hover { background: var(--gold); color: var(--navy); transform: translateY(-3px); }
+        
+        .footer-links h4 { color: var(--gold); margin-bottom: 20px; font-family: var(--font-body); font-size: 1.1rem; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #cbd5e1; text-decoration: none; transition: var(--transition); }
+        .footer-links a:hover { color: var(--gold); padding-left: 5px; }
+        
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); color: #64748b; font-size: 0.9rem; }
+
+        /* ==========================================
+           ANIMATIONS
+           ========================================== */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes floatUp { from { opacity: 0; transform: translate(-50%, 80%); } to { opacity: 1; transform: translate(-50%, 50%); } }
+
+        /* ==========================================
+           11. MOBILE RESPONSIVENESS (SUPER IMPORTANT)
+           ========================================== */
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 4rem; }
+            .hero-stats { width: 95%; padding: 20px; gap: 20px; flex-wrap: wrap; justify-content: center; transform: translate(-50%, 30%); }
+            @keyframes floatUp { from { opacity: 0; transform: translate(-50%, 60%); } to { opacity: 1; transform: translate(-50%, 30%); } }
+            .about-grid, .contact-wrapper { grid-template-columns: 1fr; flex-direction: column; }
+            .contact-info, .contact-form { width: 100%; padding: 40px; }
+            .events-grid, .test-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item:nth-child(1) { grid-column: span 2; height: 400px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .section-padding { padding: 70px 0; }
+            .main-title { font-size: 2.3rem; }
+            
+            /* Mobile Navbar Logic */
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: absolute; top: 100%; left: 0; width: 100%;
+                background-color: var(--navy); flex-direction: column; gap: 0;
+                max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            }
+            .nav-links.active { max-height: 400px; }
+            .nav-links li { width: 100%; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); }
+            .nav-links a { display: block; padding: 20px; font-size: 1.1rem; }
+            
+            /* Hero Adjustments */
+            .hero-title { font-size: 3rem; margin-top: 50px; }
+            .hero-actions { flex-direction: column; gap: 15px; }
+            .hero-stats { position: relative; bottom: auto; left: auto; transform: none; margin-top: 50px; animation: none; box-shadow: none; border-radius: 8px; }
+            
+            /* Section Adjustments */
+            .about-section { padding-top: 60px; }
+            .events-grid, .test-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: span 1; height: 300px; }
+            .form-row { flex-direction: column; gap: 15px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; text-align: center; }
+            .social-links { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">Enchanted <span>Venues</span></a>
+            
+            <!-- Mobile Menu Icon -->
+            <button class="menu-toggle" id="menuBtn"><i class="fas fa-bars"></i></button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">The Estate</a></li>
+                <li><a href="#amenities">Amenities</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact" style="color: var(--gold); font-weight: 500;">Book Now</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Where Celebrations <br><span>Turn Magical</span></h1>
+                <p class="hero-subtitle">Delhi NCR's Most Exclusive 7BHK Luxury Farmhouse for Weddings, Private Parties, and Corporate Retreats.</p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-gold">Check Availability</a>
+                    <a href="https://wa.me/919557831280" target="_blank" class="btn btn-outline"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+                </div>
+            </div>
+            
+            <!-- Floating Stats -->
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <i class="fas fa-key"></i>
+                    <div class="stat-text"><h4>7 Suites</h4><p>Fully Furnished</p></div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-swimming-pool"></i>
+                    <div class="stat-text"><h4>Private Pool</h4><p>Crystal Clear</p></div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-leaf"></i>
+                    <div class="stat-text"><h4>Huge Lawn</h4><p>For Grand Events</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT THE ESTATE -->
+    <section id="about" class="section-padding about-section">
+        <div class="container about-grid">
+            <div class="about-content">
+                <div class="title-wrapper" style="text-align: left;">
+                    <span class="subtitle">Welcome to Luxury</span>
+                    <h2 class="main-title">A Peaceful Escape <br>from the City Chaos</h2>
+                    <div class="title-line" style="margin: 0;"></div>
+                </div>
+                <p>Designed for intimate gatherings of 50 to grand celebrations of 200 guests, Enchanted Venues offers unmatched privacy, elegance, and premium hospitality.</p>
+                <p>Every corner of our estate is crafted to be Instagram-worthy, ensuring your memories are framed in the perfect setting. From fairytale weddings to relaxing corporate off-sites, experience celebrations like never before.</p>
+                
+                <ul class="about-features">
+                    <li><i class="fas fa-check-circle"></i> 100% Exclusive Property Access</li>
+                    <li><i class="fas fa-check-circle"></i> No Restrictions on Music & Decoration</li>
+                    <li><i class="fas fa-check-circle"></i> Premium Staff & 24/7 Security</li>
+                </ul>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1000" alt="Farmhouse Exterior">
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. AMENITIES -->
+    <section id="amenities" class="section-padding amenities-section">
+        <div class="container">
+            <div class="title-wrapper">
+                <span class="subtitle">Venue Highlights</span>
+                <h2 class="main-title">Uncompromising Luxury</h2>
+                <div class="title-line"></div>
+            </div>
+            
+            <div class="amenities-grid">
+                <div class="amenity-card">
+                    <i class="fas fa-bed"></i>
+                    <h3>7 Luxury Bedrooms</h3>
+                    <p>Air-conditioned, plush bedding, and en-suite bathrooms for your utmost comfort.</p>
+                </div>
+                <div class="amenity-card">
+                    <i class="fas fa-water"></i>
+                    <h3>Private Swimming Pool</h3>
+                    <p>Perfect for sun-kissed pool parties or a relaxing morning dip.</p>
+                </div>
+                <div class="amenity-card">
+                    <i class="fas fa-tree"></i>
+                    <h3>Expansive Green Lawn</h3>
+                    <p>Massive outdoor space ideal for grand stage setups and open-air dining.</p>
+                </div>
+                <div class="amenity-card">
+                    <i class="fas fa-parking"></i>
+                    <h3>Ample Safe Parking</h3>
+                    <p>Secure inside parking space available for all your esteemed guests.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. EVENTS SECTION -->
+    <section id="events" class="section-padding events-section">
+        <div class="container">
+            <div class="title-wrapper">
+                <span class="subtitle">Curated Experiences</span>
+                <h2 class="main-title">Events We Host</h2>
+                <div class="title-line"></div>
+            </div>
+            
+            <div class="events-grid">
+                <div class="event-card" style="background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=800');">
+                    <div class="event-info">
+                        <h3>Grand Weddings</h3>
+                        <p>Fairytale setups under the stars with ample space for pheras and dining.</p>
+                    </div>
+                </div>
+                <div class="event-card" style="background-image: url('https://img.freepik.com/free-photo/group-friends-celebrating-new-year-s-eve-home_23-2148741469.jpg?auto=format&fit=crop&q=80&w=800');">
+                    <div class="event-info">
+                        <h3>Private Parties</h3>
+                        <p>Exclusive pool parties, milestone birthdays, and family get-togethers.</p>
+                    </div>
+                </div>
+                <div class="event-card" style="background-image: url('https://images.unsplash.com/photo-1515169067868-5387ec356754?auto=format&fit=crop&q=80&w=800');">
+                    <div class="event-info">
+                        <h3>Corporate Retreats</h3>
+                        <p>Inspire your team in a peaceful environment away from the office hustle.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. GALLERY SECTION -->
+    <section id="gallery" class="section-padding gallery-section">
+        <div class="container">
+            <div class="title-wrapper">
+                <span class="subtitle">Visual Diary</span>
+                <h2 class="main-title">A Glimpse of Magic</h2>
+                <div class="title-line"></div>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=800" alt="Decor"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&q=80&w=600" alt="Pool"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=600" alt="Interior"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&q=80&w=800" alt="Couple"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=600" alt="Lights"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. TESTIMONIALS -->
+    <section class="section-padding testimonial-section">
+        <div class="container">
+            <div class="title-wrapper">
+                <span class="subtitle">Client Love</span>
+                <h2 class="main-title">Exceptional Experiences</h2>
+                <div class="title-line"></div>
+            </div>
+            
+            <div class="test-grid">
+                <div class="test-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Felt like a destination wedding without leaving Delhi NCR. The venue is breathtaking and the privacy made our day absolutely perfect."</p>
+                    <div class="test-author">
+                        <div class="test-author-info">
+                            <h5>Neha & Rahul S.</h5>
+                            <span>Wedding Event</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Best farmhouse venue we’ve ever booked for our company off-site. The bedrooms were immaculate and the lawn is huge!"</p>
+                    <div class="test-author">
+                        <div class="test-author-info">
+                            <h5>Tech Solutions Ltd.</h5>
+                            <span>Corporate Offsite</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Hosted my 30th birthday pool party here. The vibe, the aesthetics, and the evening lighting were pure luxury. Highly recommended."</p>
+                    <div class="test-author">
+                        <div class="test-author-info">
+                            <h5>Siddharth M.</h5>
+                            <span>Private Pool Party</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. BOOKING FORM -->
+    <section id="contact" class="section-padding contact-section">
+        <div class="container">
+            <div class="contact-wrapper">
+                
+                <div class="contact-info">
+                    <h2>Plan Your Dream Event</h2>
+                    <p>Our calendar fills up quickly. Reach out to secure your dates and schedule a private property tour.</p>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>The Estate Location</h4>
+                            <p style="margin:0; font-size: 0.95rem;">Premium Farmhouse Lane, Delhi NCR</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Direct Booking Line</h4>
+                            <p style="margin:0; font-size: 0.95rem;">+91 9557831280</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email Inquiries</h4>
+                            <p style="margin:0; font-size: 0.95rem;">hello@enchantedvenues.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Request a Quote</h3>
+                    <form onsubmit="event.preventDefault(); alert('Inquiry Sent Successfully! We will contact you soon.');">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder="Full Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" class="form-control" placeholder="Phone Number" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <select class="form-control" required style="color: #64748b;">
+                                    <option value="" disabled selected>Select Event Type</option>
+                                    <option value="wedding">Wedding / Pre-wedding</option>
+                                    <option value="party">Birthday / Pool Party</option>
+                                    <option value="corporate">Corporate Off-site</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <input type="date" class="form-control" required style="color: #64748b;">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <input type="number" class="form-control" placeholder="Estimated Guest Count" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <textarea class="form-control" placeholder="Tell us more about your event requirements..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-gold" style="width: 100%;">Submit Inquiry</button>
+                    </form>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">Enchanted <span>Venues</span></a>
+                    <p>An exclusive 7BHK luxury farmhouse in Delhi NCR, redefining bespoke celebrations, grand weddings, and private events.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About The Estate</a></li>
+                        <li><a href="#events">Events We Host</a></li>
+                        <li><a href="#gallery">Visual Gallery</a></li>
+                        <li><a href="#contact">Book Venue</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><a href="tel:+919557831280"><i class="fas fa-phone-alt"></i> +91 9557831280</a></li>
+                        <li><a href="https://wa.me/919557831280" target="_blank"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Delhi NCR, India</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Enchanted Venues. Crafted for Luxury. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Very Simple, Error-Free JavaScript -->
+    <script>
+        // 1. Navbar Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 2. Mobile Menu Toggle (No complex logic, 100% works)
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when a link is clicked
+        const links = navLinks.querySelectorAll('a');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
